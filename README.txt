@@ -1,32 +1,93 @@
-THE LITTLE GREEN BOOK — EPB TRACKER | v1.0
-Standalone static website / progressive web app
+THE LITTLE GREEN BOOK — EPB TRACKER | VERSION 2.0
+UPDATE YOUR EXISTING GITHUB PAGES APP (NOT A NEW REPOSITORY)
 
-CREATE A NEW GITHUB PAGES SITE
-1. Sign into GitHub and create a NEW public repository named Little-Green-Book-EPB-Tracker. Do not change your old Airman-EPB-Tracker repository.
-2. Extract the ZIP. Open the new repository, choose Add file > Upload files, and upload the eight files from the extracted folder directly into the repository root. Do not upload the ZIP itself or a containing folder. Commit to main.
-3. In the new repository, go to Settings > Pages. Under Build and deployment choose Deploy from a branch, main, / (root), then Save.
-4. GitHub will provide the actual HTTPS URL when deployed. For your existing username and this repository name, the expected URL is:
+IMPORTANT: This is an update package, not a standalone website. Keep your
+existing style.css, icon-192.png and icon-512.png in the repository.
+The five files supplied replace the existing files with the same names.
+
+1. Before updating, open the current app on each device that has records.
+   Go to Settings > Backup & transfer > Download JSON backup. Keep that
+   private backup somewhere approved and secure. If an existing draft is
+   important, export it as well. Do not upload any backup or records to GitHub.
+2. Download and extract Little_Green_Book_v2_Update.zip on your computer.
+3. Sign into GitHub and open your existing Little Green Book repository.
+   Expected repository (if you used our original suggested name):
+   https://github.com/postmaster03261992-cmyk/Little-Green-Book-EPB-Tracker
+   If you chose a different name, open that repository instead.
+4. Open the Code tab. Use Add file > Upload files. Drag the five extracted
+   files into the same directory where the existing index.html lives
+   (normally the root of main). Do not upload the ZIP or a new subfolder.
+   Replace: index.html, app.js, manifest.webmanifest, sw.js, README.txt.
+   Leave style.css and both icon PNG files in place. Commit changes to the
+   existing publishing branch (normally main). Use a message such as
+   "v2.0 - Live EPB and open coaching tools".
+5. Open Actions to check the Pages deployment succeeded. The existing site
+   address, QR code and installation can remain unchanged. Settings > Pages
+   shows the actual publishing URL. The expected site URL is:
    https://postmaster03261992-cmyk.github.io/Little-Green-Book-EPB-Tracker/
-   This URL is a prediction, not a verified live site.
-5. Open the actual deployed URL online first. In Settings > About & offline status check that the offline cache is ready. Test in airplane mode before relying on it.
+   The repository name and actual deployment were not independently verified.
+6. Open the app online. Reload, then close and reopen the browser or home
+   screen app and reload again if it still shows the old interface. The new
+   version shows v2.0 in the header and a Live EPB navigation tab. The service
+   worker uses a new cache version. Do not clear site data to force an update.
+7. Verify that your records are still present. The existing storage key is
+   retained. If your records are missing, use Settings > Restore / import
+   backup and select the JSON backup from step 1. Restore replaces current
+   records and draft; back up any new entries before restoring. Different
+   browser profiles, devices or site origins have separate local storage.
+8. Check Settings > About & offline status, then try opening the app in
+   airplane mode after the online cache is ready. Test with a fictional
+   accomplishment and remove it when finished.
 
-INSTALL ON DEVICES
-- iPhone/iPad: open in Safari > Share > Add to Home Screen. If hidden, scroll the share menu or use Edit Actions. Choose Add.
-- Android: open in Chrome > three-dot menu > Install app or Add to Home screen.
-- Desktop: open in Chrome or Edge > installation icon in address bar, or browser menu > Apps / Install this site as an app. Exact labels vary.
+WHAT'S NEW
+- No Supervisor Mode or privilege toggle. All users can access the impact
+  analyzer, performance dashboard, awards inputs, live draft and coaching.
+- Each save or edit refreshes unlocked EPB sections automatically. Deleting
+  a record refreshes unlocked sections as well. Eligible records require a
+  result or impact and must fit the character limits; an action-only entry
+  is still saved, with a rough statement and coaching in My records.
+- Live EPB shows four Major Performance Areas, working character limits,
+  optional duty description, source records, alternative suggestions and
+  standout evidence for reviewer discussion. The HLR assessment is not
+  generated automatically; only authorized input belongs there.
+- Edit any MPA section to lock it automatically. Lock manually if desired.
+  Unlocking asks for confirmation and regenerates the section. A locked
+  section preserves the text even if its original source changes or is
+  deleted. Review accuracy before sharing. An alternative can replace an
+  entire block with confirmation, locking the new text.
+- Choose sources to exclude entries from drafting without deleting them.
+  New records are considered by default. Set the EPB reporting period;
+  awards and impact filters are independent. Changing the EPB period
+  resets the current draft; confirmation is required if manual text is
+  present. Export or back up the old draft before changing periods. All
+  accomplishment records remain searchable in My records.
+- Existing v1 nonempty draft blocks are locked on migration to preserve
+  prior edits. Old source IDs are conservatively reserved until all legacy
+  locks are released, as v1 did not preserve source-to-section mappings.
+- Copy, download and print the personal rough draft. Export JSON backups
+  and accomplishment inputs. Keep backups private; they are unencrypted.
 
-HOW TO USE
-Airman mode is default. Log an action with optional result and impact; add details later. Seven categories include work, school/training, leadership, resources, innovation, volunteering/organizations, recognition. Search and edit records. Career field is optional and changes guidance. Rank is optional reference only; responsibility relative to duties is an optional evidence field, not a rank-based judgment.
-Tools includes impact scoring, a performance coverage dashboard, and date-filtered awards inputs. Export text or JSON from settings. Supervisor mode is an honor-system UI setting for authorized raters, not identity verification. Select accomplishments within a reporting period, generate a suggested draft, edit the four performance areas, and review standout evidence for the HLR. The HLR field stays blank until authorized input is supplied. Duty description is optional and manually entered. The app uses 350 characters for each MPA, 250 for HLR, and 450 for duty description as working defaults; check your current official form and guidance. It does not submit anything to myEval, render an official Form 716 PDF, or issue official ratings.
+OFFLINE AND LIMITATIONS
+This is an independent, unofficial coaching aid, not an official evaluation
+or a requirement for Airmen to draft their own official reports. No accounts,
+analytics, cloud AI, record transmission or myEval submission. Normal hosting
+requests may be logged. Never enter classified information, CUI, PII, patient
+information or sensitive operational information. Use only approved devices
+and methods. Data is local and may be lost if site data is removed.
 
-ENGINE AND LIMITATIONS
-Scores use a disclosed heuristic: mission impact 30%, scope 20%, measurable results 20%, initiative 15%, improvement 10%, clarity 5%. Self-reported details and keywords are signals, not verified facts. The generator uses category and keyword matching plus a bounded beam search to choose strong combinations that fit, with a preference for covering all four areas. It is approximate, not a guaranteed globally optimal solution. Each record can be used only once by the generator. Incomplete, unclassified-by-category, overlength and unused entries are reported. It does not automatically paraphrase complex prose or infer missing impacts; it joins supplied facts using simple punctuation. Review sentence grammar, repetition, scope, relevance and current approved acronyms. The user may edit every draft field. The quality check is heuristic, not a full grammar/acronym validation engine. Awards outputs are inputs, not official Form 1206 packages. Dates support prior-period filtering; no automatic SCOD rules. This version is a single local record collection, not a multi-Airman database. Importing a backup replaces the current collection; export first. Old Airman EPB Tracker backup formats are not supported automatically. Original site stays intact, with separate local storage key. No built-in account, sync, analytics or external AI.
+The draft engine uses the existing local category/keyword and evidence-score
+heuristics, not generative AI. It compares combinations of records and joins
+supplied facts; it cannot verify claims or reliably rewrite complex prose.
+It does not invent impacts, issue ratings or predict promotion. Review facts,
+wording, acronyms, official rules and limits. Existing working limits retained:
+350 characters per MPA, 450 duty description, 250 HLR; verify current official
+form requirements yourself. No official PDF or multi-year draft archive is
+included; use exports/backups for prior drafts.
 
-SECURITY / POLICY
-Independent, unofficial app. Do not enter classified information, CUI, sensitive operational details, PII or patient information. Local browser storage and downloaded backups are not encrypted by this app; follow approved-device and data-handling guidance. Hosting provider may log page requests. No app record data is transmitted by the code. Back up regularly; clearing browser data, private browsing, storage eviction, or a device change can lose entries. Browser support varies. Supervisor mode is only for authorized evaluators; Airmen provide accomplishment inputs, not their own official evaluations. Review AFI 36-2406 and current local guidance, including any changes to forms and character limits. AFPC performance statements: plain language with action and result or impact; review approved acronym list.
-Official references (require internet):
-https://static.e-publishing.af.mil/production/1/af_a1/publication/afi36-2406/afi36-2406.pdf
-https://www.afpc.af.mil/Career-Management/Acronyms/
-
-UPDATES
-Edit files in the new repository. Increment CACHE in sw.js whenever changing cached assets so browsers receive the new release. Keep the same local storage key to preserve this version's records. Always back up before updating.
+TESTING
+JavaScript syntax and simulated local-storage tests passed for auto-drafting,
+locks, reload persistence, source exclusions, date filters, rendered views,
+and v1 migration. Browser navigation was blocked in the test environment;
+real-device appearance, service worker activation and GitHub deployment
+must be verified after upload. Original stylesheet and icons are not included
+because this is an in-place update, preserving the existing assets.
