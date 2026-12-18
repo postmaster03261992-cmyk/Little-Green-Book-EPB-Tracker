@@ -1,4 +1,4 @@
-THE LITTLE GREEN BOOK — EPB TRACKER | VERSION 2.0
+THE LITTLE GREEN BOOK — EPB TRACKER | VERSION 2.2
 UPDATE YOUR EXISTING GITHUB PAGES APP (NOT A NEW REPOSITORY)
 
 IMPORTANT: This is an update package, not a standalone website. Keep your
@@ -9,7 +9,7 @@ The five files supplied replace the existing files with the same names.
    Go to Settings > Backup & transfer > Download JSON backup. Keep that
    private backup somewhere approved and secure. If an existing draft is
    important, export it as well. Do not upload any backup or records to GitHub.
-2. Download and extract Little_Green_Book_v2_Update.zip on your computer.
+2. Download and extract Little_Green_Book_v2_2_AFSC_Update.zip on your computer.
 3. Sign into GitHub and open your existing Little Green Book repository.
    Expected repository (if you used our original suggested name):
    https://github.com/postmaster03261992-cmyk/Little-Green-Book-EPB-Tracker
@@ -20,7 +20,7 @@ The five files supplied replace the existing files with the same names.
    Replace: index.html, app.js, manifest.webmanifest, sw.js, README.txt.
    Leave style.css and both icon PNG files in place. Commit changes to the
    existing publishing branch (normally main). Use a message such as
-   "v2.0 - Live EPB and open coaching tools".
+   "v2.2 - AFSC-specific capture prompts".
 5. Open Actions to check the Pages deployment succeeded. The existing site
    address, QR code and installation can remain unchanged. Settings > Pages
    shows the actual publishing URL. The expected site URL is:
@@ -28,7 +28,7 @@ The five files supplied replace the existing files with the same names.
    The repository name and actual deployment were not independently verified.
 6. Open the app online. Reload, then close and reopen the browser or home
    screen app and reload again if it still shows the old interface. The new
-   version shows v2.0 in the header and a Live EPB navigation tab. The service
+   version shows v2.2 in the header and a Live EPB navigation tab. The service
    worker uses a new cache version. Do not clear site data to force an update.
 7. Verify that your records are still present. The existing storage key is
    retained. If your records are missing, use Settings > Restore / import
@@ -39,7 +39,43 @@ The five files supplied replace the existing files with the same names.
    airplane mode after the online cache is ready. Test with a fictional
    accomplishment and remove it when finished.
 
-WHAT'S NEW
+WHAT'S NEW IN V2.2
+- Choose an optional AFSC in Settings. Search by name, common terms (finance,
+  supply, crew chief), or a skill-level code such as 2A574. Selecting a
+  specialty personalizes the quick-entry examples and suggested metrics.
+- 202 selectable U.S. Air Force base specialties and duty roles, including
+  occupational special duty and reporting identifiers. Skill levels and
+  shredouts are combined into base specialties. Status-only reporting
+  identifiers and Space Force-only codes are not treated as job specialties.
+  Enter a custom code or choose a broad career field if a code is missing.
+- A selection is saved in existing local settings and backups; no account or
+  additional entry step is required. Existing records and draft data stay
+  intact. Specialty examples are fictional cues, never inserted as claims.
+- Examples change when the entry category changes without erasing your typed
+  description. Only describe non-sensitive, supportable achievements.
+
+DIRECTORY SOURCE & LIMITATIONS
+Public October 31, 2026 DAFECD-based secondary directory:
+https://www.militarytoolkit.com/air-force-asvab
+Cross-check sources: public October 31, 2025 DAFECD (Texas Military Department)
+and 2026 Air Force duty identifier list:
+https://tmd.texas.gov/Data/Sites/1/media/tmd-jobs/ang-dsg-vacancy/fy26/quarter-1/5763-dafecd--31-october-25-v2.5-final.pdf
+https://www.af.mil/Portals/1/documents/2026SAF/Duty_Identifier_List.pdf
+The current authenticated myFSS DAFECD was not directly available, so this
+is a coaching snapshot, not a guaranteed complete or authoritative AFSC list.
+Specialty titles are directory labels; all prompts are original generic
+examples, not instructions for operations or claims about the user's work.
+
+RETAINED V2.1 SECURITY UPDATE
+- A mandatory security and acceptable-use acknowledgment appears before
+  entry to the app, including for existing users after the update. It is
+  stored locally in a separate key; clearing browser data prompts again.
+- The full notice is available in Settings, with a reminder before entry.
+- No records, draft storage, account requirements or hosting URL changed.
+- The notice is not a security authorization or guarantee of legal immunity.
+  Seek local security and legal review before wider distribution.
+
+RETAINED V2.0 FEATURES
 - No Supervisor Mode or privilege toggle. All users can access the impact
   analyzer, performance dashboard, awards inputs, live draft and coaching.
 - Each save or edit refreshes unlocked EPB sections automatically. Deleting
@@ -85,9 +121,13 @@ form requirements yourself. No official PDF or multi-year draft archive is
 included; use exports/backups for prior drafts.
 
 TESTING
-JavaScript syntax and simulated local-storage tests passed for auto-drafting,
-locks, reload persistence, source exclusions, date filters, rendered views,
-and v1 migration. Browser navigation was blocked in the test environment;
-real-device appearance, service worker activation and GitHub deployment
-must be verified after upload. Original stylesheet and icons are not included
-because this is an in-place update, preserving the existing assets.
+JavaScript syntax and simulated local-storage/UI tests passed for the 202
+profiles, name/code/alias search, skill-level and shredout normalization,
+custom fallback, category-specific examples without erasing typed text,
+settings persistence, old backup migration, existing records, the security
+gate, and the updated service worker cache revision. Full browser and
+offline testing was unavailable in the test environment.
+The update retains the existing stylesheet and icons (not included).
+Deploy to the existing repository and verify the selector, records,
+security acknowledgment and offline access on a real device. No deployment
+is performed by this ZIP; an online reload may be needed.
